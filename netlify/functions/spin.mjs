@@ -25,7 +25,7 @@ export default async (request) => {
 
   const db = store();
   const lockKey = `locks/${code}`;
-  const locked = await db.set(lockKey, JSON.stringify({ at: Date.now() }), { onlyIfNew: true });
+  const { modified: locked } = await db.set(lockKey, JSON.stringify({ at: Date.now() }), { onlyIfNew: true });
   if (!locked) return json(409, { error: "Этот код уже использован или проверяется. Обратитесь к оператору." });
 
   let completed = false;
