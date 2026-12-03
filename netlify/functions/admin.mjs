@@ -58,10 +58,10 @@ export default async (request) => {
     if (!order) return json(400, { error: "Введите номер заказа" });
     for (let i = 0; i < 5; i++) {
       const code = `JON-${randomBytes(3).toString("hex").toUpperCase()}`;
-      const created = await store.set(`codes/${code}`, JSON.stringify({
+      const { modified } = await store.set(`codes/${code}`, JSON.stringify({
         code, order, createdAt: new Date().toISOString(), used: false
       }), { onlyIfNew: true });
-      if (created) return json(200, { ok: true, code, order });
+      if (modified) return json(200, { ok: true, code, order });
     }
     return json(500, { error: "Не удалось создать уникальный код" });
   }
